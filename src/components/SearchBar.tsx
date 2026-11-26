@@ -51,7 +51,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         commit(text); // Enter: tìm ngay, không chờ debounce
       }}
     >
-      <Search className="absolute left-3.5 w-[18px] h-[18px] text-slate-400 pointer-events-none" />
+      <Search className="absolute left-3.5 w-[17px] h-[17px] text-slate-400 pointer-events-none" />
       <input
         type="text"
         value={text}
@@ -61,9 +61,9 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         }}
         placeholder={placeholder}
         aria-label="Tìm kiếm văn bản, quy chế"
-        className="w-full pl-10 pr-16 py-2.5 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 focus:border-dut-800 rounded-xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-dut-600/20 transition-all"
+        className="dut-input w-full pl-10 pr-16 py-2.5 text-[13px] sm:text-sm"
       />
-      <div className="absolute right-3 flex items-center gap-1">
+      <div className="absolute right-2.5 flex items-center gap-1">
         {(isPending || isLoading) && (
           <Loader2 className="w-4 h-4 text-dut-600 animate-spin" aria-label="Đang tìm kiếm" />
         )}
@@ -72,7 +72,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             type="button"
             onClick={() => commit('')}
             aria-label="Xóa từ khóa"
-            className="text-slate-400 hover:text-slate-600 p-1 rounded-full"
+            className="text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-1 rounded-md transition-colors"
           >
             <X className="w-4 h-4" />
           </button>

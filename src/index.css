@@ -2,6 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1657a8;
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dut-600/40 focus-visible:ring-offset-1;
+  }
+}
+
+@layer components {
+  .dut-card {
+    @apply bg-white border border-dut-outline-variant rounded-lg shadow-card;
+  }
+
+  .dut-card-interactive {
+    @apply bg-white border border-dut-outline-variant rounded-lg shadow-card transition-all duration-150 ease-out hover:-translate-y-[1px] hover:border-[#c3cedf] hover:shadow-card-hover;
+  }
+
+  .dut-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-dut-800 text-white font-semibold transition-all duration-150 hover:bg-dut-700 active:translate-y-[0.5px] disabled:opacity-45 disabled:pointer-events-none;
+  }
+
+  .dut-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-white text-slate-700 border border-dut-outline-variant font-medium transition-all duration-150 hover:bg-dut-surface-container-low hover:border-[#c3cedf] hover:text-slate-900 active:translate-y-[0.5px] disabled:opacity-45 disabled:pointer-events-none;
+  }
+
+  .dut-btn-subtle {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-dut-50 text-dut-800 border border-dut-200/80 font-semibold transition-all duration-150 hover:bg-dut-100/80 active:translate-y-[0.5px] disabled:opacity-45 disabled:pointer-events-none;
+  }
+
+  .dut-input {
+    @apply bg-dut-surface-container-low hover:bg-white focus:bg-white border border-dut-outline-variant focus:border-dut-800 rounded-md text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-dut-600/20 transition-colors;
+  }
+
+  .dut-badge {
+    @apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-semibold border;
+  }
+}
+
 @layer utilities {
   .doc-highlight {
     @apply bg-amber-200/80 text-amber-950 px-1 py-0.5 rounded font-semibold transition-all duration-300;
@@ -12,24 +63,30 @@
 }
 
 /* Legal document reading typography */
+.legal-prose {
+  @apply text-[13.5px] sm:text-sm leading-7 text-slate-800;
+}
+.legal-prose p {
+  @apply my-2;
+}
 .legal-prose table {
-  @apply w-full border-collapse my-3 text-xs sm:text-sm;
+  @apply w-full border-collapse my-3.5 text-xs sm:text-[13px];
 }
 .legal-prose th,
 .legal-prose td {
-  @apply border border-slate-200 px-3 py-2 text-left align-top;
+  @apply border border-dut-outline-variant px-3 py-2 text-left align-top;
 }
 .legal-prose th {
-  @apply bg-slate-50 font-semibold text-slate-800;
+  @apply bg-dut-surface-container-low font-semibold text-slate-800;
 }
 .legal-prose h1,
 .legal-prose h2,
 .legal-prose h3 {
-  @apply font-bold text-dut-800 mt-4 mb-2;
+  @apply font-bold text-dut-800 mt-5 mb-2 tracking-[-0.01em];
 }
 .legal-prose ul,
 .legal-prose ol {
-  @apply pl-5 my-2 space-y-1;
+  @apply pl-5 my-2.5 space-y-1.5;
 }
 .legal-prose ul {
   @apply list-disc;
@@ -38,7 +95,7 @@
   @apply list-decimal;
 }
 .legal-prose blockquote {
-  @apply border-l-4 border-dut-600 pl-3 italic text-slate-600 my-2;
+  @apply border-l-[3px] border-dut-800 bg-dut-surface-container-low/70 py-1.5 px-3.5 italic text-slate-700 my-3 rounded-r;
 }
 
 @keyframes modal-in {
@@ -56,16 +113,27 @@
   animation: modal-in 0.16s ease-out;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #eef1f6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c5cedb;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {

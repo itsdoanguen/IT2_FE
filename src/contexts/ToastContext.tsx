@@ -47,15 +47,15 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 : Info;
           const style =
             toast.variant === 'success'
-              ? 'bg-emerald-900 text-white border-emerald-700'
+              ? 'bg-emerald-900 text-white border-emerald-700/80'
               : toast.variant === 'error'
-                ? 'bg-rose-900 text-white border-rose-700'
-                : 'bg-slate-900 text-white border-slate-700';
+                ? 'bg-rose-900 text-white border-rose-700/80'
+                : 'bg-dut-900 text-white border-dut-700/80';
 
           return (
             <div
               key={toast.id}
-              className={`pointer-events-auto flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg border shadow-lg text-xs font-medium animate-modal-in ${style}`}
+              className={`pointer-events-auto flex items-start gap-2.5 px-3.5 py-2.5 rounded-lg border shadow-popover text-xs font-medium animate-modal-in ${style}`}
             >
               <Icon className="w-4 h-4 shrink-0 mt-0.5 opacity-90" />
               <span className="flex-1 leading-relaxed">{toast.message}</span>

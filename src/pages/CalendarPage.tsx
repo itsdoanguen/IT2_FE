@@ -103,15 +103,15 @@ export const CalendarPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
       {/* Header & Filter Bar */}
-      <section className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <section className="dut-card p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h1 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+          <h1 className="text-lg sm:text-[21px] font-bold tracking-[-0.02em] text-slate-900 flex items-center gap-2">
             <CalendarDays className="w-5 h-5 text-dut-800 shrink-0" />
             <span>Lịch &amp; Thông báo Học vụ</span>
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Mốc thời hạn dành cho lớp <strong className="text-slate-700">{student.className}</strong> —{' '}
-            <strong className="text-slate-700">{student.faculty}</strong>.
+          <p className="text-[13px] text-slate-500 mt-1">
+            Mốc thời hạn dành cho lớp <strong className="font-semibold text-slate-800">{student.className}</strong> —{' '}
+            <strong className="font-semibold text-slate-800">{student.faculty}</strong>.
           </p>
         </div>
 
@@ -124,10 +124,10 @@ export const CalendarPage: React.FC = () => {
                 key={opt.id}
                 type="button"
                 onClick={() => setFilterType(opt.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold border transition-all duration-150 active:translate-y-[0.5px] ${
                   active
-                    ? 'bg-dut-800 text-white border-dut-800'
-                    : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+                    ? 'bg-dut-800 text-white border-dut-800 shadow-card'
+                    : 'bg-dut-surface-container-low hover:bg-dut-surface-container text-slate-700 border-dut-outline-variant'
                 }`}
               >
                 {opt.label}
@@ -141,11 +141,11 @@ export const CalendarPage: React.FC = () => {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[1, 2, 3].map((idx) => (
-            <div key={idx} className="h-44 bg-white border border-slate-200 rounded-xl p-5 animate-pulse" />
+            <div key={idx} className="h-44 dut-card p-5 animate-pulse" />
           ))}
         </div>
       ) : !events || events.length === 0 ? (
-        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center text-xs text-slate-500">
+        <div className="bg-white border border-dashed border-dut-outline-variant rounded-lg p-10 text-center text-[13px] text-slate-500">
           Chưa có sự kiện nào thuộc nhóm bộ lọc này.
         </div>
       ) : (
@@ -158,51 +158,49 @@ export const CalendarPage: React.FC = () => {
             return (
               <article
                 key={ev.id}
-                className={`bg-white rounded-xl p-5 border transition-colors flex flex-col justify-between ${
-                  ev.isDeadline
-                    ? 'border-amber-300'
-                    : 'border-slate-200 hover:border-dut-600/60'
+                className={`dut-card-interactive p-5 flex flex-col justify-between ${
+                  ev.isDeadline ? 'border-l-[3px] border-l-rose-600' : ''
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span
-                      className={`text-[11px] font-bold px-2.5 py-0.5 rounded-md border inline-flex items-center gap-1 ${
+                      className={`dut-badge ${
                         ev.isDeadline
                           ? 'bg-rose-50 text-rose-800 border-rose-200'
-                          : 'bg-blue-50 text-dut-800 border-blue-200'
+                          : 'bg-dut-50 text-dut-800 border-dut-200'
                       }`}
                     >
                       {ev.isDeadline && <AlertTriangle className="w-3 h-3" />}
                       <span>{ev.isDeadline ? 'Hạn chót' : 'Thông báo'}</span>
                     </span>
-                    <span className="text-xs text-slate-500 flex items-center gap-1 font-medium">
+                    <span className="text-xs font-mono tabular-nums text-slate-500 flex items-center gap-1 font-medium">
                       <Clock className="w-3.5 h-3.5 text-slate-400" />
                       <span>{new Date(ev.eventDate).toLocaleDateString('vi-VN')}</span>
                     </span>
                   </div>
 
-                  <h2 className="font-bold text-sm sm:text-base text-slate-900 line-clamp-2">
+                  <h2 className="font-bold text-[14.5px] sm:text-[15px] tracking-[-0.01em] text-slate-900 leading-snug line-clamp-2">
                     {ev.title}
                   </h2>
 
-                  <p className="text-xs text-slate-600 mt-2 leading-relaxed">
+                  <p className="text-[13px] text-slate-600 mt-2 leading-relaxed">
                     {ev.description || 'Xem thông báo chi tiết trên cổng sinh viên sv.dut.udn.vn.'}
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
+                <div className="mt-4 pt-3 border-t border-dut-outline-variant/70 space-y-2.5">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11.5px] text-slate-500">
                       Phạm vi: {ev.classScope !== 'ALL' ? ev.classScope : 'Toàn trường'}
                     </span>
                     <button
                       type="button"
                       onClick={() => toggleReminder(ev)}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-semibold transition-colors ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-semibold transition-all duration-150 active:translate-y-[0.5px] ${
                         isReminded
-                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                          : 'text-dut-800 hover:bg-slate-100'
+                          ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                          : 'text-dut-800 hover:bg-dut-surface-container-low border border-transparent'
                       }`}
                     >
                       {isReminded ? (
@@ -214,10 +212,10 @@ export const CalendarPage: React.FC = () => {
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-2 text-[11px] font-medium pt-1">
+                  <div className="flex items-center gap-2 text-xs font-medium pt-0.5">
                     <Link
                       to={action.to}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+                      className="dut-btn-secondary px-2.5 py-1 text-[11.5px]"
                     >
                       <ActionIcon className="w-3 h-3" />
                       <span>{action.label}</span>
@@ -227,7 +225,7 @@ export const CalendarPage: React.FC = () => {
                         q: `Cho biết lưu ý, điều kiện và thủ tục cần làm liên quan đến "${ev.title}"`,
                         autoSend: true,
                       })}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-dut-800 transition-colors ml-auto"
+                      className="dut-btn-subtle px-2.5 py-1 text-[11.5px] ml-auto"
                     >
                       <MessageSquareText className="w-3 h-3" />
                       <span>Hỏi lưu ý</span>

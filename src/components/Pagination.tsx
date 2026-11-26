@@ -45,14 +45,14 @@ export const Pagination: React.FC<PaginationProps> = ({
   const items = buildPageNumbers(page, Math.max(1, totalPages));
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-3 text-xs">
+    <div className="dut-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3 text-xs tabular-nums">
       <div className="flex flex-wrap items-center gap-3 text-slate-600">
         <span>
           Hiển thị{' '}
-          <strong className="text-slate-900">
+          <strong className="font-semibold text-slate-900">
             {startItem}–{endItem}
           </strong>{' '}
-          trên tổng <strong className="text-slate-900">{totalItems}</strong> văn bản
+          trên tổng <strong className="font-semibold text-slate-900">{totalItems}</strong> văn bản
         </span>
 
         <label className="inline-flex items-center gap-1.5 text-slate-500">
@@ -61,7 +61,7 @@ export const Pagination: React.FC<PaginationProps> = ({
             value={size}
             onChange={(e) => onSizeChange(Number(e.target.value))}
             aria-label="Số văn bản mỗi trang"
-            className="bg-slate-50 border border-slate-200 rounded-md px-2 py-1 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-dut-600/20"
+            className="dut-input px-2 py-1 text-xs font-medium text-slate-800"
           >
             {pageSizeOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -78,7 +78,7 @@ export const Pagination: React.FC<PaginationProps> = ({
             type="button"
             disabled={page <= 1}
             onClick={() => onPageChange(page - 1)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-medium hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+            className="dut-btn-secondary px-2.5 py-1.5 text-xs"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Trước</span>
@@ -95,10 +95,10 @@ export const Pagination: React.FC<PaginationProps> = ({
                 type="button"
                 onClick={() => onPageChange(entry)}
                 aria-current={entry === page ? 'page' : undefined}
-                className={`min-w-[32px] px-2.5 py-1.5 rounded-lg font-semibold border transition-colors ${
+                className={`min-w-[34px] px-2.5 py-1.5 rounded-md font-semibold border transition-all duration-150 active:translate-y-[0.5px] ${
                   entry === page
-                    ? 'bg-dut-800 text-white border-dut-800'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                    ? 'bg-dut-800 text-white border-dut-800 shadow-card'
+                    : 'bg-white text-slate-700 border-dut-outline-variant hover:bg-dut-surface-container-low hover:border-[#c3cedf]'
                 }`}
               >
                 {entry}
@@ -110,7 +110,7 @@ export const Pagination: React.FC<PaginationProps> = ({
             type="button"
             disabled={page >= totalPages}
             onClick={() => onPageChange(page + 1)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-medium hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+            className="dut-btn-secondary px-2.5 py-1.5 text-xs"
           >
             <span className="hidden sm:inline">Sau</span>
             <ChevronRight className="w-3.5 h-3.5" />

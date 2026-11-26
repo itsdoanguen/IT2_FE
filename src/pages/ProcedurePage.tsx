@@ -36,10 +36,10 @@ const GRADE_LABEL: Record<string, string> = {
 };
 
 const ELIGIBLE_BADGE: Record<string, { label: string; className: string }> = {
-  LOAI_XUAT_SAC: { label: 'ĐỦ TIÊU CHUẨN LOẠI XUẤT SẮC', className: 'bg-purple-50 text-purple-800 border-purple-200' },
+  LOAI_XUAT_SAC: { label: 'ĐỦ TIÊU CHUẨN LOẠI XUẤT SẮC', className: 'bg-amber-50 text-amber-900 border-amber-300' },
   LOAI_GIOI: { label: 'ĐỦ TIÊU CHUẨN LOẠI GIỎI', className: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
-  LOAI_KHA: { label: 'ĐỦ TIÊU CHUẨN LOẠI KHÁ', className: 'bg-blue-50 text-blue-800 border-blue-200' },
-  KHONG_DU_DIEU_KIEN: { label: 'CHƯA ĐỦ TIÊU CHUẨN', className: 'bg-slate-100 text-slate-700 border-slate-200' },
+  LOAI_KHA: { label: 'ĐỦ TIÊU CHUẨN LOẠI KHÁ', className: 'bg-dut-50 text-dut-800 border-dut-200' },
+  KHONG_DU_DIEU_KIEN: { label: 'CHƯA ĐỦ TIÊU CHUẨN', className: 'bg-dut-surface-container text-slate-700 border-dut-outline-variant' },
 };
 
 const getFileName = (url: string, fallback: string) => {
@@ -207,12 +207,12 @@ export const ProcedurePage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Page Header & Procedure Selector */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3.5">
+      <div className="dut-card p-4 sm:p-5 space-y-3.5">
         <div>
-          <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-lg sm:text-[21px] font-bold text-slate-900 tracking-[-0.02em]">
             Thủ tục Hành chính &amp; Biểu mẫu Sinh viên
           </h1>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-[13px] text-slate-500 mt-0.5">
             Hướng dẫn quy trình từng bước, tải biểu mẫu trực tiếp và đối soát điều kiện áp dụng theo quy định Nhà trường.
           </p>
         </div>
@@ -229,10 +229,10 @@ export const ProcedurePage: React.FC = () => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => selectDoc(item.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                  className={`px-3 py-1.5 rounded-md text-xs font-semibold border transition-all duration-150 active:translate-y-[0.5px] ${
                     active
-                      ? 'bg-dut-800 text-white border-dut-800'
-                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                      ? 'bg-dut-800 text-white border-dut-800 shadow-card'
+                      : 'bg-dut-surface-container-low text-slate-700 border-dut-outline-variant hover:bg-dut-surface-container hover:text-slate-900'
                   }`}
                 >
                   {item.title}
@@ -247,19 +247,19 @@ export const ProcedurePage: React.FC = () => {
         {/* Left Column: Step-by-Step Guide + Context Card (2 cols) */}
         <div className="lg:col-span-2 space-y-6">
           {/* Step-by-Step Procedure Card */}
-          <section className="bg-white rounded-xl p-5 sm:p-6 border border-slate-200 space-y-4">
+          <section className="dut-card p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1 min-w-0 flex-1">
-                <h2 className="font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                <h2 className="font-bold text-base sm:text-[17px] tracking-[-0.015em] text-slate-900 flex items-center gap-2">
                   <CheckSquare className="w-5 h-5 text-dut-800 shrink-0" />
                   <span>{procedureTitle}</span>
                 </h2>
                 {doc?.summary && (
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{doc.summary}</p>
+                  <p className="text-[13px] sm:text-sm text-slate-600 leading-relaxed">{doc.summary}</p>
                 )}
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-xs font-bold text-dut-800 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md">
+                <span className="text-xs font-mono font-semibold tabular-nums text-dut-800 bg-dut-50 border border-dut-200/80 px-2.5 py-1 rounded">
                   {completedInRange}/{totalStepsCount} bước ({progressPercent}%)
                 </span>
                 {completedInRange > 0 && (
@@ -267,7 +267,7 @@ export const ProcedurePage: React.FC = () => {
                     type="button"
                     onClick={resetSteps}
                     title="Đặt lại tiến độ"
-                    className="p-1.5 rounded-md border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50"
+                    className="dut-btn-secondary p-1.5"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                   </button>
@@ -282,7 +282,7 @@ export const ProcedurePage: React.FC = () => {
                   <Link
                     key={t}
                     to={buildCatalogUrl({ q: t })}
-                    className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium transition-colors"
+                    className="px-2 py-0.5 rounded bg-dut-surface-container-low hover:bg-dut-surface-container border border-dut-outline-variant/80 text-slate-700 text-[11.5px] font-medium transition-colors"
                   >
                     {t}
                   </Link>
@@ -291,7 +291,7 @@ export const ProcedurePage: React.FC = () => {
             )}
 
             {/* Progress bar */}
-            <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+            <div className="w-full bg-dut-surface-container h-2 rounded-full overflow-hidden">
               <div
                 className="bg-dut-800 h-2 rounded-full transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
@@ -301,9 +301,9 @@ export const ProcedurePage: React.FC = () => {
             {/* Steps list */}
             {docLoading ? (
               <div className="space-y-2.5 animate-pulse">
-                <div className="h-14 bg-slate-100 rounded-lg" />
-                <div className="h-14 bg-slate-100 rounded-lg" />
-                <div className="h-14 bg-slate-100 rounded-lg" />
+                <div className="h-14 bg-dut-surface-container rounded-md" />
+                <div className="h-14 bg-dut-surface-container rounded-md" />
+                <div className="h-14 bg-dut-surface-container rounded-md" />
               </div>
             ) : docSteps.length > 0 ? (
               <div className="space-y-2.5 pt-1">
@@ -312,19 +312,19 @@ export const ProcedurePage: React.FC = () => {
                   return (
                     <label
                       key={step.order}
-                      className={`flex items-start gap-3 p-3.5 rounded-lg border transition-colors cursor-pointer ${
+                      className={`flex items-start gap-3 p-3.5 rounded-md border transition-colors cursor-pointer ${
                         isChecked
-                          ? 'bg-blue-50/50 border-blue-200 text-slate-900'
-                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50/70'
+                          ? 'bg-dut-50/70 border-dut-200 text-slate-900'
+                          : 'bg-white border-dut-outline-variant text-slate-700 hover:bg-dut-surface-container-low'
                       }`}
                     >
                       <input
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => toggleStep(idx)}
-                        className="mt-1 h-4 w-4 rounded text-dut-800 focus:ring-dut-600 border-slate-300 cursor-pointer"
+                        className="mt-0.5 h-4 w-4 rounded accent-dut-800 text-dut-800 focus:ring-dut-600 border-slate-300 cursor-pointer shrink-0"
                       />
-                      <div className="text-xs sm:text-sm space-y-0.5">
+                      <div className="text-[13px] sm:text-sm space-y-0.5">
                         <p className="font-bold text-dut-800">
                           Bước {step.order}: {step.title}
                         </p>
@@ -341,20 +341,20 @@ export const ProcedurePage: React.FC = () => {
                   return (
                     <label
                       key={idx}
-                      className={`flex items-start gap-3 p-3 rounded-lg border transition-colors cursor-pointer ${
+                      className={`flex items-start gap-3 p-3.5 rounded-md border transition-colors cursor-pointer ${
                         isChecked
-                          ? 'bg-blue-50/50 border-blue-200 text-slate-900'
-                          : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50/70'
+                          ? 'bg-dut-50/70 border-dut-200 text-slate-900'
+                          : 'bg-white border-dut-outline-variant text-slate-600 hover:bg-dut-surface-container-low'
                       }`}
                     >
                       <input
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => toggleStep(idx)}
-                        className="mt-1 h-4 w-4 rounded text-dut-800 focus:ring-dut-600 border-slate-300 cursor-pointer"
+                        className="mt-0.5 h-4 w-4 rounded accent-dut-800 text-dut-800 focus:ring-dut-600 border-slate-300 cursor-pointer shrink-0"
                       />
-                      <div className="text-xs sm:text-sm">
-                        <span className="font-bold mr-1">Chặng {idx + 1}:</span>
+                      <div className="text-[13px] sm:text-sm">
+                        <span className="font-bold text-dut-800 mr-1">Chặng {idx + 1}:</span>
                         <span>{step}</span>
                       </div>
                     </label>
@@ -366,32 +366,35 @@ export const ProcedurePage: React.FC = () => {
 
           {/* Context-specific Legal Reference / Scholarship Evaluation */}
           {isScholarshipProcedure ? (
-            <section className="bg-white rounded-xl p-5 sm:p-6 border border-slate-200 space-y-4">
+            <section className="dut-card p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-bold text-base text-slate-900 flex items-center gap-2">
+                <h2 className="font-bold text-base tracking-[-0.015em] text-slate-900 flex items-center gap-2">
                   <Award className="w-5 h-5 text-dut-800" />
-                  <span>Đối soát điều kiện Học bổng KKHT ({student.studentCode})</span>
+                  <span>
+                    Đối soát điều kiện Học bổng KKHT (
+                    <span className="font-mono tabular-nums">{student.studentCode}</span>)
+                  </span>
                 </h2>
-                <span className={`px-3 py-1 rounded-md border text-xs font-bold ${badge.className}`}>
+                <span className={`dut-badge px-2.5 py-1 text-[11.5px] ${badge.className}`}>
                   {badge.label}
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-700 bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+              <p className="text-[13px] sm:text-sm text-slate-700 bg-dut-surface-container-low p-3.5 rounded-md border border-dut-outline-variant">
                 {evaluation?.statusMessage || 'Đang đối soát kết quả học tập với bảng tiêu chuẩn QĐ 1414/QĐ-ĐHBK...'}
               </p>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-sm">
+                <table className="w-full text-left text-xs sm:text-[13.5px] tabular-nums">
                   <thead>
-                    <tr className="border-b border-slate-200 text-slate-600 font-semibold bg-slate-50">
+                    <tr className="border-b border-dut-outline-variant text-slate-600 font-semibold bg-dut-surface-container-low text-xs">
                       <th className="py-2.5 px-3">Hạng mức Học bổng</th>
                       <th className="py-2.5 px-3">Điểm TBCHK (Thang 10)</th>
                       <th className="py-2.5 px-3">Điểm Rèn luyện</th>
                       <th className="py-2.5 px-3">Tình trạng</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-dut-outline-variant/60">
                     {(criteriaList && criteriaList.length > 0
                       ? criteriaList
                       : [
@@ -408,23 +411,23 @@ export const ProcedurePage: React.FC = () => {
                       return (
                         <tr
                           key={row.id}
-                          className={isMatched ? 'bg-blue-50/70 font-semibold' : 'hover:bg-slate-50/60'}
+                          className={isMatched ? 'bg-dut-50/80 font-semibold' : 'hover:bg-dut-surface-container-low/70'}
                         >
                           <td className="py-3 px-3 font-semibold text-dut-800 flex items-center gap-1.5">
-                            {isMatched && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />}
+                            {isMatched && <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />}
                             <span>{GRADE_LABEL[row.gradeLevel] || row.gradeLevel}</span>
                           </td>
-                          <td className="py-3 px-3">
+                          <td className="py-3 px-3 font-mono text-xs sm:text-[13px]">
                             {row.maxGpa && row.maxGpa < 10
                               ? `${Number(row.minGpa).toFixed(2)} – ${Number(row.maxGpa).toFixed(2)}`
                               : `≥ ${Number(row.minGpa).toFixed(2)}`}
                             {isMatched && evaluation && ` (Đạt: ${Number(evaluation.gpa).toFixed(2)})`}
                           </td>
-                          <td className="py-3 px-3">
+                          <td className="py-3 px-3 font-mono text-xs sm:text-[13px]">
                             ≥ {row.minTrainingPoint} đ
                             {isMatched && evaluation && ` (Đạt: ${evaluation.trainingPoint} đ)`}
                           </td>
-                          <td className={`py-3 px-3 ${isMatched ? 'text-emerald-700 font-bold' : 'text-slate-400'}`}>
+                          <td className={`py-3 px-3 text-xs sm:text-[13px] ${isMatched ? 'text-emerald-700 font-bold' : 'text-slate-500'}`}>
                             {isMatched ? 'Đủ điều kiện' : meetsRow ? 'Đạt mức cao hơn' : 'Chưa đạt'}
                           </td>
                         </tr>
@@ -434,9 +437,9 @@ export const ProcedurePage: React.FC = () => {
                 </table>
               </div>
 
-              <div className="text-xs text-slate-600 space-y-1 pt-2 border-t border-slate-100">
+              <div className="text-xs sm:text-[13px] text-slate-600 space-y-1 pt-2.5 border-t border-dut-outline-variant/70">
                 <p className="font-semibold text-slate-800">Điều kiện kỹ thuật loại trừ cần lưu ý:</p>
-                <ul className="list-disc list-inside space-y-0.5">
+                <ul className="list-disc list-inside space-y-1">
                   {procRef.notes.map((n) => (
                     <li key={n}>{n}</li>
                   ))}
@@ -444,24 +447,24 @@ export const ProcedurePage: React.FC = () => {
               </div>
             </section>
           ) : (
-            <section className="bg-white rounded-xl p-5 sm:p-6 border border-slate-200 space-y-3.5">
+            <section className="dut-card p-5 sm:p-6 space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-bold text-base text-slate-900 flex items-center gap-2">
+                <h2 className="font-bold text-base tracking-[-0.015em] text-slate-900 flex items-center gap-2">
                   <BookOpen className="w-5 h-5 text-dut-800" />
                   <span>Căn cứ quy định &amp; Lưu ý hồ sơ</span>
                 </h2>
                 <button
                   type="button"
                   onClick={handleOpenGoverningRegulation}
-                  className="text-xs font-semibold text-dut-700 hover:underline"
+                  className="text-xs font-semibold text-dut-700 hover:text-dut-900 hover:underline"
                 >
                   Đọc văn bản căn cứ →
                 </button>
               </div>
-              <p className="text-xs font-medium text-slate-700 bg-slate-50 px-3.5 py-2.5 rounded-lg border border-slate-200">
+              <p className="text-[13px] font-medium text-slate-700 bg-dut-surface-container-low px-3.5 py-2.5 rounded-md border border-dut-outline-variant">
                 Văn bản tham chiếu: <strong>{procRef.regulationLabel}</strong>
               </p>
-              <ul className="list-disc list-inside space-y-1 text-xs sm:text-sm text-slate-600">
+              <ul className="list-disc list-inside space-y-1.5 text-[13px] sm:text-sm text-slate-600">
                 {procRef.notes.map((note) => (
                   <li key={note}>{note}</li>
                 ))}
@@ -473,30 +476,30 @@ export const ProcedurePage: React.FC = () => {
         {/* Right Column: Downloads, Cross-tab Help & Ticket Submission */}
         <div className="space-y-6">
           {/* Downloads & Links Card */}
-          <section className="bg-white rounded-xl p-5 border border-slate-200 space-y-3.5">
+          <section className="dut-card p-5 space-y-3.5">
             <div className="flex items-center gap-2 text-slate-900">
               <Download className="w-4 h-4 text-dut-800" />
-              <h3 className="font-bold text-sm sm:text-base">Biểu mẫu &amp; Liên kết nhanh</h3>
+              <h3 className="font-bold text-sm sm:text-[15px] tracking-[-0.01em]">Biểu mẫu &amp; Liên kết nhanh</h3>
             </div>
 
             {doc?.title && (
-              <p className="text-xs text-slate-500">{doc.title}</p>
+              <p className="text-xs text-slate-500 leading-relaxed">{doc.title}</p>
             )}
 
             <button
               type="button"
               onClick={handleDownload}
               disabled={downloading || !doc?.file_url}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-dut-800 text-white text-xs sm:text-sm font-semibold rounded-lg hover:bg-dut-700 disabled:opacity-50 transition-colors"
+              className="dut-btn-primary w-full py-2.5 px-4 text-xs sm:text-[13px]"
             >
               <FileText className="w-4 h-4" />
               <span>{downloading ? 'Đang tải...' : 'Tải biểu mẫu (.doc)'}</span>
             </button>
 
-            <div className="grid grid-cols-2 gap-2 pt-1">
+            <div className="grid grid-cols-2 gap-2 pt-0.5">
               <Link
                 to={buildCatalogUrl({ q: procRef.regulationQuery })}
-                className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700 transition-colors"
+                className="dut-btn-secondary py-2 px-2.5 text-xs"
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>Tra cứu quy chế</span>
@@ -506,7 +509,7 @@ export const ProcedurePage: React.FC = () => {
                   q: `Hướng dẫn chi tiết hồ sơ, thời hạn và nơi nộp cho thủ tục: ${procedureTitle}`,
                   autoSend: true,
                 })}
-                className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 text-xs font-semibold text-dut-800 transition-colors"
+                className="dut-btn-subtle py-2 px-2.5 text-xs"
               >
                 <MessageSquareText className="w-3.5 h-3.5" />
                 <span>Hỏi thủ tục này</span>
@@ -518,7 +521,7 @@ export const ProcedurePage: React.FC = () => {
             )}
 
             {docError && (
-              <p className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5">
+              <p className="text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-md p-2.5">
                 Không lấy được thông tin tài liệu từ máy chủ.
               </p>
             )}
@@ -528,35 +531,35 @@ export const ProcedurePage: React.FC = () => {
             )}
 
             {downloadError && (
-              <p className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5">
+              <p className="text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-md p-2.5">
                 {downloadError}
               </p>
             )}
           </section>
 
           {/* Ticket / Feedback Card */}
-          <section className="bg-white rounded-xl p-5 border border-slate-200 space-y-3.5">
+          <section className="dut-card p-5 space-y-3.5">
             <div className="flex items-center gap-2 text-slate-900">
-              <AlertCircle className="w-4 h-4 text-amber-600" />
-              <h3 className="font-bold text-sm sm:text-base">Gửi đề nghị hỗ trợ / đối soát</h3>
+              <AlertCircle className="w-4 h-4 text-amber-700" />
+              <h3 className="font-bold text-sm sm:text-[15px] tracking-[-0.01em]">Gửi đề nghị hỗ trợ / đối soát</h3>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed">
               Nếu cần hỗ trợ thêm hoặc phát hiện sai sót số liệu học vụ, sinh viên gửi yêu cầu trực tuyến tới bộ phận Một cửa.
             </p>
 
             {submittedTicket && (
-              <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-900 text-xs space-y-1">
-                <p className="font-bold flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-md text-emerald-950 text-xs space-y-1">
+                <p className="font-bold flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                   <span>Đã tiếp nhận đề nghị thành công!</span>
                 </p>
                 <p>
                   Mã biên nhận:{' '}
-                  <strong className="font-mono text-sm text-emerald-800">
+                  <strong className="font-mono text-sm tabular-nums text-emerald-800">
                     {submittedTicket.ticketCode}
                   </strong>
                 </p>
-                <p className="text-[11px] text-emerald-700">
+                <p className="text-[11.5px] text-emerald-800">
                   Thời gian phản hồi dự kiến: 24 – 48 giờ làm việc.
                 </p>
               </div>
@@ -572,7 +575,7 @@ export const ProcedurePage: React.FC = () => {
               className="space-y-3"
             >
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Nội dung đề nghị / khiếu nại:
                 </label>
                 <textarea
@@ -580,7 +583,7 @@ export const ProcedurePage: React.FC = () => {
                   value={feedbackReason}
                   onChange={(e) => setFeedbackReason(e.target.value)}
                   placeholder={`Ví dụ: Cần đối soát hồ sơ liên quan đến "${procedureTitle}"...`}
-                  className="w-full text-xs sm:text-sm p-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-dut-600/20 focus:border-dut-800 focus:bg-white"
+                  className="dut-input w-full text-[13px] sm:text-sm p-3"
                   required
                 />
               </div>
@@ -588,7 +591,7 @@ export const ProcedurePage: React.FC = () => {
               <button
                 type="submit"
                 disabled={ticketMutation.isPending || !feedbackReason.trim()}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-dut-800 text-white text-xs sm:text-sm font-semibold rounded-lg hover:bg-dut-700 disabled:opacity-50 transition-colors"
+                className="dut-btn-primary w-full py-2.5 px-4 text-xs sm:text-[13px]"
               >
                 <Send className="w-4 h-4" />
                 <span>{ticketMutation.isPending ? 'Đang gửi...' : 'Gửi đề nghị xem xét'}</span>

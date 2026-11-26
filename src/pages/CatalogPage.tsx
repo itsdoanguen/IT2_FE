@@ -127,13 +127,13 @@ export const CatalogPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
       {/* Search & Filters Container */}
-      <section className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4">
+      <section className="dut-card p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-lg sm:text-[21px] font-bold text-slate-900 tracking-[-0.02em]">
               Tra cứu Quy chế &amp; Văn bản Học vụ
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-[13px] text-slate-500 mt-0.5">
               Kho văn bản pháp quy, quy định đào tạo tín chỉ và chính sách sinh viên Trường ĐHBK – ĐHĐN.
             </p>
           </div>
@@ -141,7 +141,7 @@ export const CatalogPage: React.FC = () => {
             href="https://dut.udn.vn/VanBanPhapQuy/page/1"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs text-dut-700 font-semibold hover:underline self-start sm:self-auto shrink-0"
+            className="inline-flex items-center gap-1 text-xs text-dut-700 hover:text-dut-900 font-semibold hover:underline self-start sm:self-auto shrink-0"
           >
             <span>Trang Văn bản Pháp quy DUT</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -172,30 +172,30 @@ export const CatalogPage: React.FC = () => {
         className="flex flex-wrap items-center justify-between gap-3 text-xs scroll-mt-20"
       >
         <div className="flex items-center gap-2 flex-wrap" aria-live="polite">
-          <span className="font-bold text-slate-900 text-sm">
+          <span className="font-bold text-slate-900 text-sm tracking-[-0.01em]">
             {keyword ? `Kết quả tìm kiếm "${keyword}"` : 'Danh mục văn bản hiện hành'}
           </span>
-          <span className="bg-slate-200/80 text-slate-700 font-semibold px-2 py-0.5 rounded-md text-[11px]">
+          <span className="bg-dut-surface-container text-slate-700 font-mono font-semibold px-2 py-0.5 rounded text-[11.5px] tabular-nums border border-dut-outline-variant/80">
             {isLoading ? 'Đang tải...' : `${totalItems} văn bản`}
           </span>
           {totalPages > 1 && !isLoading && (
-            <span className="text-slate-500 text-[11px]">
+            <span className="text-slate-500 text-xs tabular-nums">
               (Trang {page}/{totalPages})
             </span>
           )}
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-lg bg-white border border-slate-200 p-0.5">
+          <div className="inline-flex rounded-md bg-white border border-dut-outline-variant p-0.5 shadow-card">
             <button
               type="button"
               onClick={() => setViewLayout('grid')}
               aria-pressed={viewLayout === 'grid'}
               title="Xem dạng lưới"
-              className={`px-2 py-1 rounded-md flex items-center gap-1 text-[11px] font-medium transition-colors ${
+              className={`px-2.5 py-1 rounded flex items-center gap-1 text-xs font-medium transition-colors ${
                 viewLayout === 'grid'
                   ? 'bg-dut-800 text-white'
-                  : 'text-slate-600 hover:bg-slate-50'
+                  : 'text-slate-600 hover:bg-dut-surface-container-low hover:text-slate-900'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -206,10 +206,10 @@ export const CatalogPage: React.FC = () => {
               onClick={() => setViewLayout('list')}
               aria-pressed={viewLayout === 'list'}
               title="Xem dạng danh sách"
-              className={`px-2 py-1 rounded-md flex items-center gap-1 text-[11px] font-medium transition-colors ${
+              className={`px-2.5 py-1 rounded flex items-center gap-1 text-xs font-medium transition-colors ${
                 viewLayout === 'list'
                   ? 'bg-dut-800 text-white'
-                  : 'text-slate-600 hover:bg-slate-50'
+                  : 'text-slate-600 hover:bg-dut-surface-container-low hover:text-slate-900'
               }`}
             >
               <List className="w-3.5 h-3.5" />
@@ -220,33 +220,33 @@ export const CatalogPage: React.FC = () => {
       </div>
 
       {isError && (
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl px-4 py-3 text-xs font-medium">
+        <div className="bg-rose-50 border border-rose-200 text-rose-900 rounded-lg px-4 py-3 text-[13px] font-medium">
           Không tải được danh mục văn bản. Vui lòng kiểm tra kết nối máy chủ và thử lại.
         </div>
       )}
 
       {searchResult?.guardrailBlocked && (
-        <div className="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3 text-xs flex items-start gap-2">
-          <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+        <div className="bg-amber-50 border border-amber-200 text-amber-950 rounded-lg px-4 py-3 text-[13px] flex items-start gap-2.5">
+          <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
           <div>
             <p className="font-bold">Từ khóa ngoài phạm vi tra cứu quy chế học vụ DUT</p>
-            <p className="mt-0.5">{searchResult.guardrailMessage}</p>
+            <p className="mt-0.5 text-xs">{searchResult.guardrailMessage}</p>
           </div>
         </div>
       )}
 
       {!isLoading && !isError && !searchResult?.guardrailBlocked && regulations.length === 0 && (
-        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center">
+        <div className="bg-white border border-dashed border-dut-outline-variant rounded-lg p-10 text-center">
           <SearchX className="w-8 h-8 text-slate-400 mx-auto" />
           <p className="mt-3 text-sm font-bold text-slate-900">Không tìm thấy văn bản phù hợp</p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-[13px] text-slate-500">
             Hãy thử rút gọn từ khóa hoặc xóa bớt bộ lọc danh mục/chủ đề.
           </p>
           {activeCount > 0 && (
             <button
               type="button"
               onClick={reset}
-              className="mt-3 text-xs font-semibold text-dut-700 hover:underline"
+              className="mt-3 text-xs font-semibold text-dut-700 hover:text-dut-900 hover:underline"
             >
               Đặt lại bộ lọc
             </button>
@@ -271,68 +271,70 @@ export const CatalogPage: React.FC = () => {
             return (
               <article
                 key={doc.id}
-                className="bg-white border border-slate-200 hover:border-dut-600/70 rounded-xl p-4 sm:p-5 flex flex-col justify-between transition-colors"
+                className="dut-card-interactive p-4 sm:p-5 flex flex-col justify-between"
               >
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <div className="flex items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-mono font-semibold text-dut-800 bg-slate-100 px-2 py-0.5 rounded shrink-0">
+                      <span className="font-mono font-semibold text-[11.5px] tabular-nums text-dut-800 bg-dut-50 border border-dut-200/70 px-2 py-0.5 rounded shrink-0">
                         {doc.documentNumber}
                       </span>
                       {cat && (
-                        <span className="text-slate-600 font-medium truncate">{cat.label}</span>
+                        <span className="text-slate-600 font-medium text-xs truncate">{cat.label}</span>
                       )}
                     </div>
                     {doc.issuedDate && (
-                      <span className="text-slate-400 shrink-0">{doc.issuedDate}</span>
+                      <span className="text-slate-400 font-mono text-[11.5px] tabular-nums shrink-0">
+                        {doc.issuedDate}
+                      </span>
                     )}
                   </div>
 
                   <div>
-                    <h2 className="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug line-clamp-2">
+                    <h2 className="text-[14.5px] sm:text-[15px] font-bold tracking-[-0.01em] text-slate-900 leading-snug line-clamp-2">
                       <button
                         type="button"
                         onClick={() => setSelectedDoc(doc)}
-                        className="text-left hover:text-dut-800 transition-colors"
+                        className="text-left hover:text-dut-800 transition-colors rounded"
                       >
                         {cleanDisplayText(doc.title)}
                       </button>
                     </h2>
-                    <p className="text-[11px] text-slate-500 mt-0.5 truncate">
+                    <p className="text-xs text-slate-500 mt-1 truncate">
                       {cleanDisplayText(doc.issuer)}
                       {doc.matchedClause ? ` • Đoạn liên quan: ${doc.matchedClause}` : ''}
                     </p>
                   </div>
 
-                  <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                  <p className="text-[13px] text-slate-600 line-clamp-2 leading-relaxed">
                     {cleanDisplayText(doc.matchedExcerpt || doc.summary) || 'Xem chi tiết trong văn bản đính kèm.'}
                   </p>
 
                   {visibleTags.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-1 text-[11px]">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
                       {visibleTags.map((t) => (
                         <button
                           key={t}
                           type="button"
                           onClick={() => toggleTag(t)}
-                          className="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded transition-colors"
+                          className="px-2 py-0.5 bg-dut-surface-container-low hover:bg-dut-surface-container text-slate-600 hover:text-slate-900 border border-dut-outline-variant/80 rounded transition-colors"
                         >
                           {t}
                         </button>
                       ))}
                       {extraTagCount > 0 && (
-                        <span className="text-slate-400 px-1">+{extraTagCount}</span>
+                        <span className="text-slate-400 font-mono px-1">+{extraTagCount}</span>
                       )}
                     </div>
                   )}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <div className="mt-4 pt-3 border-t border-dut-outline-variant/70 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => setSelectedDoc(doc)}
-                      className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-dut-800 hover:bg-dut-700 text-white inline-flex items-center gap-1.5 transition-colors"
+                      className="dut-btn-primary px-3 py-1.5 text-xs"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Đọc văn bản</span>
@@ -342,7 +344,7 @@ export const CatalogPage: React.FC = () => {
                         href={pdfHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 inline-flex items-center gap-1 transition-colors"
+                        className="dut-btn-secondary px-2.5 py-1.5 text-xs"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>PDF</span>
@@ -350,14 +352,14 @@ export const CatalogPage: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2 text-[11px] font-medium">
+                  <div className="flex items-center gap-1.5 text-xs font-medium">
                     <Link
                       to={buildAiChatUrl({
                         q: `Tóm tắt nội dung chính và các điều kiện áp dụng trong văn bản ${doc.documentNumber} ("${cleanDisplayText(doc.title)}")`,
                         doc: doc.documentNumber,
                         autoSend: true,
                       })}
-                      className="inline-flex items-center gap-1 text-slate-600 hover:text-dut-800 px-2 py-1 rounded hover:bg-slate-100 transition-colors"
+                      className="inline-flex items-center gap-1 text-slate-600 hover:text-dut-800 px-2 py-1 rounded-md hover:bg-dut-surface-container-low transition-colors"
                     >
                       <MessageSquareText className="w-3.5 h-3.5" />
                       <span>Hỏi đáp</span>
@@ -365,7 +367,7 @@ export const CatalogPage: React.FC = () => {
                     {relatedProcId && (
                       <Link
                         to={buildProcedureUrl(relatedProcId)}
-                        className="inline-flex items-center gap-1 text-dut-700 hover:text-dut-900 px-2 py-1 rounded hover:bg-blue-50 transition-colors"
+                        className="inline-flex items-center gap-1 text-dut-700 hover:text-dut-900 px-2 py-1 rounded-md hover:bg-dut-50 transition-colors font-semibold"
                       >
                         <ClipboardCheck className="w-3.5 h-3.5" />
                         <span>Thủ tục</span>
@@ -381,13 +383,13 @@ export const CatalogPage: React.FC = () => {
 
       {regulations.length > 0 && viewLayout === 'list' && (
         <div
-          className={`bg-white border border-slate-200 rounded-xl overflow-hidden transition-opacity ${
+          className={`dut-card overflow-hidden transition-opacity ${
             isFetching ? 'opacity-60' : ''
           }`}
         >
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
+            <table className="w-full text-left text-[13px]">
+              <thead className="bg-dut-surface-container-low border-b border-dut-outline-variant text-slate-600 font-semibold text-xs">
                 <tr>
                   <th className="py-2.5 px-4 whitespace-nowrap">Số hiệu</th>
                   <th className="py-2.5 px-4">Tên văn bản &amp; Cơ quan ban hành</th>
@@ -395,13 +397,13 @@ export const CatalogPage: React.FC = () => {
                   <th className="py-2.5 px-4 whitespace-nowrap text-right">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-dut-outline-variant/60">
                 {regulations.map((doc) => {
                   const cat = REGULATION_CATEGORIES.find((c) => c.id === doc.category);
                   const pdfHref = doc.id > 0 ? regulationApi.getPdfUrl(doc.id) : doc.pdfUrl;
                   return (
-                    <tr key={doc.id} className="hover:bg-slate-50/70">
-                      <td className="py-3 px-4 align-top font-mono font-semibold text-dut-800 whitespace-nowrap">
+                    <tr key={doc.id} className="hover:bg-dut-surface-container-low/80 transition-colors">
+                      <td className="py-3 px-4 align-top font-mono font-semibold text-xs text-dut-800 whitespace-nowrap tabular-nums">
                         <div>{doc.documentNumber}</div>
                         {doc.issuedDate && (
                           <div className="text-[11px] font-normal text-slate-400 mt-0.5">
@@ -413,24 +415,24 @@ export const CatalogPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setSelectedDoc(doc)}
-                          className="font-semibold text-slate-900 hover:text-dut-800 text-left line-clamp-2"
+                          className="font-semibold text-slate-900 hover:text-dut-800 text-left line-clamp-2 transition-colors rounded"
                         >
                           {cleanDisplayText(doc.title)}
                         </button>
-                        <div className="text-[11px] text-slate-500 mt-0.5">
+                        <div className="text-xs text-slate-500 mt-0.5">
                           {cleanDisplayText(doc.issuer)}
                           {doc.matchedClause ? ` • ${doc.matchedClause}` : ''}
                         </div>
                       </td>
-                      <td className="py-3 px-4 align-top whitespace-nowrap hidden md:table-cell text-slate-600">
+                      <td className="py-3 px-4 align-top whitespace-nowrap hidden md:table-cell text-xs text-slate-600">
                         {cat?.label || doc.field || 'Quy chế'}
                       </td>
                       <td className="py-3 px-4 align-top whitespace-nowrap text-right">
-                        <div className="inline-flex items-center gap-1.5">
+                        <div className="inline-flex items-center gap-1.5 text-xs">
                           <button
                             type="button"
                             onClick={() => setSelectedDoc(doc)}
-                            className="px-2.5 py-1 rounded-md bg-dut-800 text-white font-semibold hover:bg-dut-700 transition-colors"
+                            className="dut-btn-primary px-2.5 py-1 text-xs"
                           >
                             Đọc
                           </button>
@@ -439,7 +441,7 @@ export const CatalogPage: React.FC = () => {
                               href={pdfHref}
                               target="_blank"
                               rel="noreferrer"
-                              className="px-2 py-1 rounded-md border border-slate-200 text-slate-600 hover:bg-slate-100"
+                              className="dut-btn-secondary px-2 py-1 text-xs"
                             >
                               PDF
                             </a>
@@ -450,7 +452,7 @@ export const CatalogPage: React.FC = () => {
                               doc: doc.documentNumber,
                               autoSend: true,
                             })}
-                            className="px-2 py-1 rounded-md border border-slate-200 text-dut-700 hover:bg-blue-50"
+                            className="dut-btn-subtle px-2 py-1 text-xs"
                           >
                             Hỏi đáp
                           </Link>

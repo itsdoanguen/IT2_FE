@@ -25,9 +25,15 @@ const AppShell: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-dut-surface text-dut-on-surface">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-3 focus:py-2 focus:rounded-md focus:bg-dut-900 focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg"
+      >
+        Chuyển đến nội dung chính
+      </a>
       <Navbar />
       <AcademicStatusStrip compact={isChatRoute} />
-      <main className={isChatRoute ? 'flex-1 min-h-0 flex flex-col' : 'flex-1'}>
+      <main id="main-content" className={isChatRoute ? 'flex-1 min-h-0 flex flex-col' : 'flex-1'}>
         <Routes>
           <Route path="/" element={<CatalogPage />} />
           <Route path="/procedure" element={<ProcedurePage />} />
@@ -36,7 +42,7 @@ const AppShell: React.FC = () => {
         </Routes>
       </main>
       {!isChatRoute && (
-        <footer className="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        <footer className="bg-white border-t border-dut-outline-variant py-4 px-4 text-center text-xs text-slate-500">
           © 2026 Cổng Dịch vụ và Hỗ trợ Sinh viên — Trường Đại học Bách khoa, Đại học Đà Nẵng
         </footer>
       )}

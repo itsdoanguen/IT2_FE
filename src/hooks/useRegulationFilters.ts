@@ -38,8 +38,8 @@ export const REGULATION_CATEGORIES: {
     id: 'HOC_VU',
     label: 'Quy chế đào tạo',
     icon: Gavel,
-    iconClass: 'text-purple-600',
-    badgeClass: 'bg-purple-50 text-purple-800 border-purple-200',
+    iconClass: 'text-dut-700',
+    badgeClass: 'bg-dut-50 text-dut-800 border-dut-200',
   },
 ];
 

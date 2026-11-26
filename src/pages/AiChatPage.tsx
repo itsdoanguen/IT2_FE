@@ -136,15 +136,15 @@ export const AiChatPage: React.FC = () => {
   return (
     <div className="flex-1 min-h-0 flex flex-col max-w-5xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 gap-3 h-[calc(100dvh-6.25rem)]">
       {/* Compact Workspace Header */}
-      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200 shrink-0">
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-dut-outline-variant shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-lg bg-dut-800 text-white flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 rounded-md bg-dut-800 text-white flex items-center justify-center shrink-0 shadow-card">
             <MessageSquareText className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 truncate">
+            <h1 className="text-base sm:text-lg font-bold tracking-[-0.015em] text-slate-900 truncate">
               Hỏi đáp Quy chế &amp; Thủ tục Sinh viên
-            </h2>
+            </h1>
             <p className="text-xs text-slate-500 truncate">
               Đối soát trực tiếp theo kho văn bản pháp quy chính thức của Trường ĐHBK – ĐHĐN
             </p>
@@ -155,7 +155,7 @@ export const AiChatPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsPromptDrawerOpen(true)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-dut-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors"
+            className="dut-btn-subtle px-2.5 py-1.5 text-xs"
           >
             <HelpCircle className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Câu hỏi gợi ý</span>
@@ -163,7 +163,7 @@ export const AiChatPage: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-dut-800 bg-white hover:bg-slate-50 rounded-lg border border-slate-200 transition-colors"
+            className="dut-btn-secondary px-2.5 py-1.5 text-xs"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Làm mới</span>
@@ -172,7 +172,7 @@ export const AiChatPage: React.FC = () => {
       </div>
 
       {/* Main Scrollable Chat Container */}
-      <div className="flex-1 min-h-0 bg-white rounded-xl border border-slate-200 flex flex-col overflow-hidden">
+      <div className="flex-1 min-h-0 dut-card flex flex-col overflow-hidden">
         {/* Scrollable Messages Area */}
         <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4">
           {messages.map((m, idx) => (
@@ -181,19 +181,19 @@ export const AiChatPage: React.FC = () => {
               className={`flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               <div
-                className={`max-w-[90%] sm:max-w-[80%] rounded-xl px-4 py-3 text-xs sm:text-sm leading-relaxed ${
+                className={`max-w-[90%] sm:max-w-[82%] rounded-lg px-4 py-3 text-[13.5px] sm:text-sm leading-relaxed ${
                   m.sender === 'user'
-                    ? 'bg-dut-800 text-white rounded-br-sm'
+                    ? 'bg-dut-800 text-white rounded-br-sm shadow-card'
                     : m.isError
-                      ? 'bg-rose-50 border border-rose-200 text-rose-800 rounded-bl-sm'
-                      : 'bg-slate-50 border border-slate-200 text-slate-800 rounded-bl-sm'
+                      ? 'bg-rose-50 border border-rose-200 text-rose-900 rounded-bl-sm'
+                      : 'bg-dut-surface-container-low border border-dut-outline-variant text-slate-800 rounded-bl-sm'
                 }`}
               >
                 {m.sender === 'user' ? (
                   <div className="whitespace-pre-line">{m.text}</div>
                 ) : m.isError ? (
                   <div className="flex items-start gap-2">
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-700" />
                     <span>{m.text}</span>
                   </div>
                 ) : (
@@ -205,7 +205,7 @@ export const AiChatPage: React.FC = () => {
 
                 {/* Citations Box */}
                 {m.citations && m.citations.length > 0 && (
-                  <div className="mt-3 pt-3 border-t border-slate-200 space-y-2">
+                  <div className="mt-3 pt-3 border-t border-dut-outline-variant space-y-2">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-dut-800 flex items-center gap-1">
                       <FileText className="w-3.5 h-3.5" />
                       <span>Văn bản căn cứ &amp; Trích dẫn</span>
@@ -221,13 +221,13 @@ export const AiChatPage: React.FC = () => {
                       return (
                         <div
                           key={cIdx}
-                          className="bg-white p-2.5 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                          className="bg-white p-2.5 rounded-md border border-dut-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                         >
                           <div className="min-w-0">
-                            <p className="font-bold text-xs text-dut-800">
+                            <p className="font-bold font-mono text-xs text-dut-800 tabular-nums">
                               {cite.documentNumber} {cite.clause ? `(${cite.clause})` : ''}
                             </p>
-                            <p className="text-[11px] text-slate-600 line-clamp-2 mt-0.5">
+                            <p className="text-xs text-slate-600 line-clamp-2 mt-0.5">
                               {cite.excerpt}
                             </p>
                           </div>
@@ -235,7 +235,7 @@ export const AiChatPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setSelectedCitation(cite)}
-                              className="px-2.5 py-1 text-[11px] font-semibold bg-dut-800 text-white hover:bg-dut-700 rounded-md inline-flex items-center gap-1 whitespace-nowrap transition-colors"
+                              className="dut-btn-primary px-2.5 py-1 text-[11.5px] whitespace-nowrap"
                             >
                               <span>Đối chiếu</span>
                               <ExternalLink className="w-3 h-3" />
@@ -243,7 +243,7 @@ export const AiChatPage: React.FC = () => {
                             <Link
                               to={buildCatalogUrl({ q: cite.documentNumber })}
                               title="Tìm văn bản này trong danh mục Tra cứu"
-                              className="px-2 py-1 text-[11px] font-medium border border-slate-200 text-slate-700 hover:bg-slate-100 rounded-md inline-flex items-center gap-1 whitespace-nowrap transition-colors"
+                              className="dut-btn-secondary px-2 py-1 text-[11.5px] whitespace-nowrap"
                             >
                               <BookOpen className="w-3 h-3" />
                               <span className="hidden sm:inline">Tra cứu</span>
@@ -251,7 +251,7 @@ export const AiChatPage: React.FC = () => {
                             {relatedProcId && (
                               <Link
                                 to={buildProcedureUrl(relatedProcId)}
-                                className="px-2 py-1 text-[11px] font-medium border border-blue-200 bg-blue-50 text-dut-800 hover:bg-blue-100 rounded-md inline-flex items-center gap-1 whitespace-nowrap transition-colors"
+                                className="dut-btn-subtle px-2 py-1 text-[11.5px] whitespace-nowrap"
                               >
                                 <ClipboardCheck className="w-3 h-3" />
                                 <span className="hidden sm:inline">Thủ tục</span>
@@ -266,14 +266,14 @@ export const AiChatPage: React.FC = () => {
 
                 {/* Follow-up Suggestions */}
                 {m.suggestions && m.suggestions.length > 0 && idx === messages.length - 1 && (
-                  <div className="mt-3 pt-2.5 border-t border-slate-200 flex flex-wrap gap-1.5">
+                  <div className="mt-3 pt-2.5 border-t border-dut-outline-variant flex flex-wrap gap-1.5">
                     {m.suggestions.map((sug, sIdx) => (
                       <button
                         key={sIdx}
                         type="button"
                         disabled={chatMutation.isPending}
                         onClick={() => handleSend(sug)}
-                        className="text-[11px] bg-white hover:bg-blue-50 text-dut-800 px-2.5 py-1 rounded-md border border-slate-200 hover:border-blue-200 transition-colors text-left"
+                        className="text-xs bg-white hover:bg-dut-50 text-dut-800 px-2.5 py-1 rounded border border-dut-outline-variant hover:border-dut-200 transition-colors text-left"
                       >
                         {sug}
                       </button>
@@ -292,21 +292,21 @@ export const AiChatPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsPromptDrawerOpen(true)}
-                  className="text-dut-700 font-semibold hover:underline"
+                  className="text-dut-700 font-semibold hover:text-dut-900 hover:underline"
                 >
                   Xem toàn bộ {PROMPT_SUGGESTIONS.length} câu hỏi →
                 </button>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {STARTER_PROMPTS.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => handleSend(item.query)}
-                    className="text-left p-3 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-blue-50/60 hover:border-dut-600/50 transition-colors space-y-0.5"
+                    className="dut-card-interactive text-left p-3.5 space-y-1"
                   >
-                    <p className="text-xs font-bold text-dut-800">{item.label}</p>
-                    <p className="text-[11px] text-slate-500 line-clamp-1">{item.query}</p>
+                    <p className="text-[13px] font-bold text-dut-800">{item.label}</p>
+                    <p className="text-xs text-slate-500 line-clamp-1">{item.query}</p>
                   </button>
                 ))}
               </div>
@@ -316,12 +316,12 @@ export const AiChatPage: React.FC = () => {
           {/* Skeleton Loading */}
           {chatMutation.isPending && (
             <div className="flex justify-start">
-              <div className="w-full max-w-[75%] bg-slate-50 border border-slate-200 p-4 rounded-xl rounded-bl-sm space-y-2 animate-pulse">
-                <div className="text-[11px] font-medium text-slate-400">
+              <div className="w-full max-w-[75%] bg-dut-surface-container-low border border-dut-outline-variant p-4 rounded-lg rounded-bl-sm space-y-2 animate-pulse">
+                <div className="text-xs font-medium text-slate-500">
                   Đang đối soát văn bản quy chế...
                 </div>
-                <div className="h-3 bg-slate-200 rounded w-5/6" />
-                <div className="h-3 bg-slate-200 rounded w-2/3" />
+                <div className="h-3 bg-dut-surface-container-high rounded w-5/6" />
+                <div className="h-3 bg-dut-surface-container-high rounded w-2/3" />
               </div>
             </div>
           )}
@@ -329,19 +329,19 @@ export const AiChatPage: React.FC = () => {
         </div>
 
         {/* Pinned Composer Bar at Bottom (Always Visible Above the Fold) */}
-        <div className="border-t border-slate-200 bg-slate-50 p-3 shrink-0 space-y-2">
+        <div className="border-t border-dut-outline-variant bg-dut-surface-container-low p-3 shrink-0 space-y-2">
           {contextDoc && (
-            <div className="flex items-center justify-between gap-2 bg-blue-50 border border-blue-200 text-dut-800 px-2.5 py-1 rounded-md text-[11px]">
+            <div className="flex items-center justify-between gap-2 bg-dut-50 border border-dut-200 text-dut-800 px-2.5 py-1 rounded text-xs">
               <span>
-                Ngữ cảnh tham chiếu: <strong className="font-mono">{contextDoc}</strong>
+                Ngữ cảnh tham chiếu: <strong className="font-mono tabular-nums">{contextDoc}</strong>
               </span>
               <button
                 type="button"
                 onClick={() => setContextDoc(null)}
                 aria-label="Xóa ngữ cảnh văn bản"
-                className="p-0.5 rounded hover:bg-blue-100"
+                className="p-0.5 rounded hover:bg-dut-100 transition-colors"
               >
-                <X className="w-3 h-3" />
+                <X className="w-3.5 h-3.5" />
               </button>
             </div>
           )}
@@ -358,7 +358,7 @@ export const AiChatPage: React.FC = () => {
               onClick={() => setIsPromptDrawerOpen(true)}
               title="Mở thư viện câu hỏi gợi ý"
               aria-label="Mở thư viện câu hỏi gợi ý"
-              className="p-2.5 rounded-lg bg-white border border-slate-300 text-slate-600 hover:text-dut-800 hover:bg-slate-100 transition-colors shrink-0"
+              className="dut-btn-secondary p-2.5 shrink-0"
             >
               <HelpCircle className="w-4 h-4" />
             </button>
@@ -374,13 +374,13 @@ export const AiChatPage: React.FC = () => {
                 }
               }}
               placeholder="Nhập câu hỏi về quy chế, điểm rèn luyện, học bổng hoặc thủ tục..."
-              className="flex-1 px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-dut-600/20 focus:border-dut-800 resize-none max-h-28"
+              className="dut-input flex-1 px-3.5 py-2.5 bg-white text-[13.5px] sm:text-sm resize-none max-h-28"
             />
 
             <button
               type="submit"
               disabled={!input.trim() || chatMutation.isPending}
-              className="px-4 py-2.5 bg-dut-800 hover:bg-dut-700 text-white rounded-lg font-semibold text-xs sm:text-sm inline-flex items-center gap-1.5 disabled:opacity-50 transition-colors shrink-0"
+              className="dut-btn-primary px-4 py-2.5 text-xs sm:text-[13px] shrink-0"
             >
               <Send className="w-4 h-4" />
               <span className="hidden sm:inline">Gửi</span>
